@@ -1,4 +1,5 @@
 import java.io.File;
+import java.io.FileNotFoundException;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.Random;
@@ -29,6 +30,31 @@ public class WeatherReport {
         reports.add(new WeatherData("Florida", 0.75));      // Daytona Beach
         reports.add(new WeatherData("Georgia", 0.66));      // Alma
     
+    }
+
+    public WeatherReport(String fileName) throws FileNotFoundException {
+        reports = new ArrayList<WeatherData>();
+
+        Scanner input = new Scanner(new File(fileName));
+
+        if (input.hasNextLine()) {
+            input.nextLine(); // Skip the header row
+        }
+
+        while (input.hasNextLine()) {
+            String line = input.nextLine().trim();
+
+            if (line.isEmpty()) {
+                continue;
+            }
+        }
+
+        String[] fields = line.split(",");
+
+        String state = fields[10].trim();
+        double precipitation = Double.parseDouble(fields[8].trim());
+
+        reports.add(new WeatherData(state, precipitation));
     }
 }
 /*
