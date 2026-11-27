@@ -1,8 +1,10 @@
 import java.io.FileNotFoundException;
 /**
- * @author John Cigas
- * Put your name and date and description here.
+ * Mitchell Kezer
+ * CS 352 Unit 6 Assignment 2
+ * 29 November 2026
  */
+
 public class WeatherDriver {
 
 	public static void main(String[] args) {
