@@ -21,7 +21,9 @@ public class WeatherData {
         return precipitation;
     }
 
-
+    public void setPrecipitation(double precipitation) {
+        this.precipitation = precipitation;
+    }
 	
 	/* Add appropriate instance attributes, constructors, and accessor/mutator methods */
 }

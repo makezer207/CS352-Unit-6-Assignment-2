@@ -47,7 +47,7 @@ public class WeatherReport {
             if (line.isEmpty()) {
                 continue;
             }
-        }
+        
 
         String[] fields = line.split(",");
 
@@ -55,6 +55,40 @@ public class WeatherReport {
         double precipitation = Double.parseDouble(fields[8].trim());
 
         reports.add(new WeatherData(state, precipitation));
+        }
+        
+        input.close();
+    }
+
+    public ArrayList<WeatherData> computeByList() {
+        ArrayList<WeatherData> averagePrecipitation = new ArrayList<WeatherData>();
+        ArrayList<Integer> stateCounts = new ArrayList<Integer>();
+
+        for (WeatherData report : reports) {
+            int index = 0;
+
+            while (index < averagePrecipitation.size() && !averagePrecipitation.get(index).getState().equals(report.getState())) {
+                index++;
+            }
+
+            if (index == averagePrecipitation.size()) {
+                averagePrecipitation.add(new WeatherData(report.getState(), report.getPrecipitation()));
+                stateCounts.add(1);
+            } 
+            else {
+                WeatherData stateData = averagePrecipitation.get(index);
+                stateData.setPrecipitation(stateData.getPrecipitation() + report.getPrecipitation());
+                stateCounts.set(index, stateCounts.get(index) + 1);
+            }
+        }
+
+        for (int i = 0; i < averagePrecipitation.size(); i++) {
+            WeatherData stateData = averagePrecipitation.get(i);
+            double average = stateData.getPrecipitation() / stateCounts.get(i);
+            stateData.setPrecipitation(average);
+        }
+        
+        return averagePrecipitation;
     }
 }
 /*
