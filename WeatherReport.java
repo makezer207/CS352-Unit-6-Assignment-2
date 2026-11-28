@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.Random;
 import java.util.Scanner;
 import java.util.Comparator;
+import java.util.TreeMap;
 
 /**
  * Mitchell Kezer
@@ -87,28 +88,34 @@ public class WeatherReport {
             double average = stateData.getPrecipitation() / stateCounts.get(i);
             stateData.setPrecipitation(average);
         }
-        
+
         return averagePrecipitation;
     }
-}
-/*
- * Comparator to sort by the city stored in a WeatherData object
- */
-class SortByCity implements Comparator<WeatherData> {
-    // Used for sorting in ascending order of City
-    public int compare(WeatherData t1, WeatherData t2)
-    {
-        return t1.getState().compareTo(t2.getState());
-    }
-}
 
-/*
- * Comparator to sort by the high temperature stored in a Temperature object
- */
-class SortByHigh implements Comparator<Temperature> {
-    // Used for sorting in ascending order of high temperature
-    public int compare(Temperature t1, Temperature t2)
-    {
-        return t1.getHigh() - t2.getHigh();
+    public TreeMap<String, WeatherData> computeByTree() {
+        TreeMap<String, WeatherData> averagePrecipitation = new TreeMap<String, WeatherData>();
+        TreeMap<String, Integer> stateCounts = new TreeMap<String, Integer>();
+
+        for (WeatherData report : reports) {
+            String state = report.getState();
+            
+            if (!averagePrecipitation.containsKey(state)) {
+                averagePrecipitation.put(state, new WeatherData(state, report.getPrecipitation()));
+                stateCounts.put(state, 1);
+            }
+            else {
+                WeatherData stateData = averagePrecipitation.get(state);
+                stateData.setPrecipitation(stateData.getPrecipitation() + report.getPrecipitation());
+                stateCounts.put(state, stateCounts.get(state) + 1);
+            }
+        }
+
+        for (String state : averagePrecipitation.keySet()) {
+            WeatherData stateData = averagePrecipitation.get(state);
+            double average = stateData.getPrecipitation() / stateCounts.get(state);
+            stateData.setPrecipitation(average);
+        }
+
+        return averagePrecipitation; 
     }
 }
